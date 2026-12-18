@@ -210,9 +210,9 @@ The file `app/google-services.json` is already included, so the app connects to 
 
 ## Team
 
-| Name | Role |
-|---|---|
-| *Your name* | *e.g. Firebase setup, Login and Register, Report form* |
-| *Teammate name* | *e.g. Search, Detail, Claim screens* |
+| Name |
+|---|
+| Antya Putri Bramanditya |
+| Grace Mangiring Primadona Pakpahan |
 
-Mobile Application Development, Semester 20261.
+Mobile Application Development Final, Semester 20261.
