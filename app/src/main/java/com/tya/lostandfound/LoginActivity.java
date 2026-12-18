@@ -18,7 +18,6 @@ public class LoginActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Kunci mode terang biar warna desain nggak berantakan di dark mode
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
@@ -37,7 +36,7 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        // Kalau sudah login sebelumnya, langsung ke Home
+        // Kalau sudah login sebelumnya, bakal langsung ke Home
         if (mAuth.getCurrentUser() != null) {
             goToHome();
         }
@@ -48,7 +47,7 @@ public class LoginActivity extends AppCompatActivity {
         String password = etPassword.getText().toString().trim();
 
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Email dan password harus diisi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Email and password required", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -57,7 +56,7 @@ public class LoginActivity extends AppCompatActivity {
                     if (task.isSuccessful()) {
                         goToHome();
                     } else {
-                        Toast.makeText(this, "Login gagal: " + task.getException().getMessage(),
+                        Toast.makeText(this, "Login failed: " + task.getException().getMessage(),
                                 Toast.LENGTH_LONG).show();
                     }
                 });

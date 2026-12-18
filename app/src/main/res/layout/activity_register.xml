@@ -149,7 +149,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:hint="Password (min. 6 karakter)"
+                android:hint="Password (min. 6 characters)"
                 android:textColorHint="@color/lf_navy"
                 app:boxStrokeColor="@color/lf_navy"
                 app:boxStrokeWidth="2dp"

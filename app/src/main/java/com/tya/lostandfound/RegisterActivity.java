@@ -43,11 +43,11 @@ public class RegisterActivity extends AppCompatActivity {
         String password = etPassword.getText().toString().trim();
 
         if (name.isEmpty() || email.isEmpty() || phone.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Semua kolom harus diisi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
             return;
         }
         if (password.length() < 6) {
-            Toast.makeText(this, "Password minimal 6 karakter", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -65,12 +65,12 @@ public class RegisterActivity extends AppCompatActivity {
                         FirebaseFirestore.getInstance()
                                 .collection("users").document(uid).set(data);
 
-                        Toast.makeText(this, "Registrasi berhasil", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "Registration Successful", Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(this, MainActivity.class);
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         startActivity(intent);
                     } else {
-                        Toast.makeText(this, "Registrasi gagal: " + task.getException().getMessage(),
+                        Toast.makeText(this, "Registration Failed: " + task.getException().getMessage(),
                                 Toast.LENGTH_LONG).show();
                     }
                 });

@@ -202,7 +202,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:padding="16dp"
-            android:text="Fyuhh still empty here"
+            android:text="All quiet in campus today"
             android:textColor="@android:color/darker_gray"
             android:visibility="gone" />
 
