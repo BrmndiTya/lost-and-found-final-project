@@ -83,11 +83,20 @@
                     android:id="@+id/cbFound"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
+                    android:layout_marginStart="8dp"
                     android:checked="true"
                     android:text="Found"
                     android:textColor="@color/lf_navy"
                     app:buttonTint="@color/lf_navy" />
+
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cbReturned"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Returned"
+                    android:textColor="@color/lf_navy"
+                    app:buttonTint="@color/lf_gray" />
             </LinearLayout>
 
             <TextView

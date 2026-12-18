@@ -38,11 +38,13 @@ public class MainActivity extends AppCompatActivity {
         Button btnReportLost = findViewById(R.id.btnReportLost);
         Button btnReportFound = findViewById(R.id.btnReportFound);
         Button btnSearch = findViewById(R.id.btnSearch);
+        Button btnMyClaims = findViewById(R.id.btnMyClaims);
+        btnMyClaims.setOnClickListener(v ->
+                startActivity(new Intent(this, MyClaimActivity.class)));
         Button btnLogout = findViewById(R.id.btnLogout);
 
         rvReports.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new ReportAdapter(reports, null); // klik detail ditambah nanti
-        rvReports.setAdapter(adapter);
+        adapter = new ReportAdapter(reports, r -> startActivity(DetailActivity.newIntent(this, r)));        rvReports.setAdapter(adapter);
 
         btnReportLost.setOnClickListener(v -> openReport("Lost"));
         btnReportFound.setOnClickListener(v -> openReport("Found"));
@@ -87,14 +89,13 @@ public class MainActivity extends AppCompatActivity {
     private void loadReports() {
         db.collection("reports")
                 .orderBy("createdAt", Query.Direction.DESCENDING)
-                .limit(10)
+                .limit(30)
                 .get()
                 .addOnSuccessListener(snapshots -> {
                     reports.clear();
                     for (DocumentSnapshot d : snapshots.getDocuments()) {
                         Report r = d.toObject(Report.class);
-                        if (r != null) {
-                            r.id = d.getId();
+                        if (r != null && !r.resolved && reports.size() < 10) {                            r.id = d.getId();
                             reports.add(r);
                         }
                     }

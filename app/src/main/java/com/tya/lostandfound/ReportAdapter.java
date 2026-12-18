@@ -43,13 +43,20 @@ public class ReportAdapter extends RecyclerView.Adapter<ReportAdapter.ViewHolder
 
         holder.tvName.setText(r.itemName);
         holder.tvDate.setText(r.date);
-        holder.tvStatus.setText(r.type);
 
-        boolean isLost = "Lost".equals(r.type);
-        holder.card.setCardBackgroundColor(ContextCompat.getColor(ctx,
-                isLost ? R.color.lf_pink : R.color.lf_steel));
-        holder.tvStatus.getBackground().mutate().setTint(ContextCompat.getColor(ctx,
-                isLost ? R.color.lf_red : R.color.lf_navy));
+        if (r.resolved) {
+            holder.tvStatus.setText("Returned");
+            holder.card.setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.lf_sky));
+            holder.tvStatus.getBackground().mutate()
+                    .setTint(ContextCompat.getColor(ctx, R.color.lf_gray));
+        } else {
+            boolean isLost = "Lost".equals(r.type);
+            holder.tvStatus.setText(r.type);
+            holder.card.setCardBackgroundColor(ContextCompat.getColor(ctx,
+                    isLost ? R.color.lf_pink : R.color.lf_steel));
+            holder.tvStatus.getBackground().mutate().setTint(ContextCompat.getColor(ctx,
+                    isLost ? R.color.lf_red : R.color.lf_navy));
+        }
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) listener.onClick(r);

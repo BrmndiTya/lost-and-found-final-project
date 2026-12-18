@@ -23,7 +23,7 @@ import java.util.Locale;
 public class SearchActivity extends AppCompatActivity {
 
     private TextInputEditText etSearch;
-    private CheckBox cbLost, cbFound;
+    private CheckBox cbLost, cbFound, cbReturned;
     private SeekBar sbDays;
     private TextView tvDaysLabel, tvEmpty;
 
@@ -39,6 +39,7 @@ public class SearchActivity extends AppCompatActivity {
         etSearch = findViewById(R.id.etSearch);
         cbLost = findViewById(R.id.cbLost);
         cbFound = findViewById(R.id.cbFound);
+        cbReturned = findViewById(R.id.cbReturned);
         sbDays = findViewById(R.id.sbDays);
         tvDaysLabel = findViewById(R.id.tvDaysLabel);
         tvEmpty = findViewById(R.id.tvEmpty);
@@ -46,8 +47,7 @@ public class SearchActivity extends AppCompatActivity {
         RecyclerView rvResults = findViewById(R.id.rvResults);
 
         rvResults.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new ReportAdapter(shownReports, null);
-        rvResults.setAdapter(adapter);
+        adapter = new ReportAdapter(shownReports, r -> startActivity(DetailActivity.newIntent(this, r)));        rvResults.setAdapter(adapter);
 
         updateDaysLabel();
 
@@ -69,6 +69,7 @@ public class SearchActivity extends AppCompatActivity {
         // Checkbox status filter
         cbLost.setOnCheckedChangeListener((button, checked) -> applyFilters());
         cbFound.setOnCheckedChangeListener((button, checked) -> applyFilters());
+        cbReturned.setOnCheckedChangeListener((button, checked) -> applyFilters());
 
         btnSearch.setOnClickListener(v -> applyFilters());
 
@@ -104,8 +105,13 @@ public class SearchActivity extends AppCompatActivity {
 
         shownReports.clear();
         for (Report r : allReports) {
-            boolean typeOk = ("Lost".equals(r.type) && cbLost.isChecked())
-                    || ("Found".equals(r.type) && cbFound.isChecked());
+            boolean typeOk;
+            if (r.resolved) {
+                typeOk = cbReturned.isChecked();
+            } else {
+                typeOk = ("Lost".equals(r.type) && cbLost.isChecked())
+                        || ("Found".equals(r.type) && cbFound.isChecked());
+            }
             boolean nameOk = query.isEmpty() || (r.itemName != null
                     && r.itemName.toLowerCase(Locale.getDefault()).contains(query));
             boolean dateOk = r.dateMillis >= cutoff;
