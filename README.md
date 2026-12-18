@@ -16,9 +16,8 @@ This project was made for the **Mobile Application Development** course (Semeste
 6. [Project Structure](#project-structure)
 7. [Database Design](#database-design)
 8. [How to Run the Project](#how-to-run-the-project)
-9. [Screenshots](#screenshots)
-10. [Limitations and Future Work](#limitations-and-future-work)
-11. [Team](#team)
+9. [Limitations and Future Work](#limitations-and-future-work)
+10. [Team](#team)
 
 ---
 
@@ -178,24 +177,6 @@ The file `app/google-services.json` is already included, so the app connects to 
 3. Enable **Authentication → Email/Password** and create a **Firestore** database in test mode.
 
 **Tip for testing the claim flow:** use two accounts. Account A posts a *Found* item. Account B claims it. Then account A approves or rejects the claim.
-
----
-
-## Screenshots
-
-> Add your screenshots to a `screenshots/` folder and update the file names below.
-
-| Login | Register | Home |
-|:---:|:---:|:---:|
-| ![Login](screenshots/login.png) | ![Register](screenshots/register.png) | ![Home](screenshots/home.png) |
-
-| Report | Search | Detail |
-|:---:|:---:|:---:|
-| ![Report](screenshots/report.png) | ![Search](screenshots/search.png) | ![Detail](screenshots/detail.png) |
-
-| Claim | My Claims | Approve / Reject |
-|:---:|:---:|:---:|
-| ![Claim](screenshots/claim.png) | ![My Claims](screenshots/my_claims.png) | ![Approve](screenshots/approve.png) |
 
 ---
 
