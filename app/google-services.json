@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "543302095557",
+    "project_id": "lostandfound-19d6c",
+    "storage_bucket": "lostandfound-19d6c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:543302095557:android:e18c1b6eb1082df68bd6ac",
+        "android_client_info": {
+          "package_name": "com.tya.lostandfound"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxgIPGMertMGVexY8joV3nbUm9zTAb07Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
